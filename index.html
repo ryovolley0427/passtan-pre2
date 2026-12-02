@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>英検準2級 でる順パス単（A・B）毎日30語＋復習15語トレーニング</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap');
+    body {
+      font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .perspective-1000 { perspective: 1000px; }
+    .preserve-3d { transform-style: preserve-3d; }
+    .backface-hidden { backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+    .red-sheet-hidden {
+      background-color: #ef4444;
+      color: transparent;
+      border-radius: 6px;
+      user-select: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .red-sheet-hidden:hover {
+      background-color: #dc2626;
+    }
+    .red-sheet-revealed {
+      background-color: #fee2e2;
+      color: #991b1b;
+      border-radius: 6px;
+      padding: 0 4px;
+      cursor: pointer;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-sm shadow-sm">
+          準2
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">パス単 準2級（出る度A・B）</h1>
+          <p class="text-xs text-slate-500">毎日 新出30語 ＋ 前日までの復習15語</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="flex items-center gap-1.5 bg-amber-50 border border-amber-200 text-amber-800 px-3 py-1.5 rounded-full text-xs font-semibold">
+          <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewBox="0 0 20 20"><path d="M12.395 2.553a1 1 0 00-1.45-.385c-.345.23-.614.558-.822.88-.214.33-.403.713-.57 1.116-.334.804-.614 1.768-.84 2.734a31.365 31.365 0 00-.613 3.58 2.64 2.64 0 01-.945-1.067c-.328-.68-.398-1.534-.398-2.654A1 1 0 005.05 6.05 6.981 6.981 0 003 11a7 7 0 1011.95-4.95c-.592-.591-.98-.985-1.348-1.467-.363-.476-.724-1.063-1.207-2.03z"/></svg>
+          <span id="header-completed-days">0日完了</span>
+        </div>
+        <div class="flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 text-emerald-800 px-3 py-1.5 rounded-full text-xs font-semibold">
+          <svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          <span id="header-mastered-count">0 / 180 習得</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Tab Navigation -->
+    <nav class="max-w-5xl mx-auto px-4 flex gap-1 overflow-x-auto border-t border-slate-100">
+      <button type="button" data-tab="today" class="tab-btn px-3 sm:px-4 py-2.5 text-sm font-semibold border-b-2 border-indigo-600 text-indigo-600 whitespace-nowrap transition-colors">
+        今日の学習
+      </button>
+      <button type="button" data-tab="roadmap" class="tab-btn px-3 sm:px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap transition-colors">
+        スケジュール
+      </button>
+      <button type="button" data-tab="wordbook" class="tab-btn px-3 sm:px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap transition-colors">
+        単語帳・検索
+      </button>
+      <button type="button" data-tab="settings" class="tab-btn px-3 sm:px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap transition-colors">
+        データ・設定
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+
+    <!-- ==================== TAB 1: TODAY'S STUDY ==================== -->
+    <section id="view-today" class="space-y-5">
+      <!-- Day Control & Session Summary Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <button type="button" id="btn-prev-day" class="w-9 h-9 rounded-xl border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-slate-50 disabled:opacity-40" aria-label="前の日">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <div>
+              <div class="flex items-center gap-2">
+                <span id="today-day-label" class="text-xl font-extrabold text-slate-900">Day 1</span>
+                <span id="today-status-badge" class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-indigo-100 text-indigo-700">学習中</span>
+              </div>
+              <p id="today-subtitle" class="text-xs sm:text-sm text-slate-500 mt-0.5">初日：新出 30語（復習なし）</p>
+            </div>
+            <button type="button" id="btn-next-day" class="w-9 h-9 rounded-xl border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-slate-50 disabled:opacity-40" aria-label="次の日">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="btn-reshuffle-review" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors">
+              <svg class="w-4 h-4 text-indigo-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              復習15語を再抽選
+            </button>
+            <button type="button" id="btn-complete-day" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              この日を完了にする
+            </button>
+          </div>
+        </div>
+
+        <!-- Breakdown Pills + Mode Switcher -->
+        <div class="mt-4 pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <button type="button" data-scope="all" class="scope-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-900 text-white">
+              すべて (<span id="count-all">30</span>)
+            </button>
+            <button type="button" data-scope="review" id="btn-scope-review" class="scope-btn px-3 py-1.5 rounded-lg font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100">
+              復習ランダム (<span id="count-review">0</span>)
+            </button>
+            <button type="button" data-scope="new" class="scope-btn px-3 py-1.5 rounded-lg font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100">
+              新出 (<span id="count-new">30</span>)
+            </button>
+          </div>
+
+          <div class="flex bg-slate-100 p-1 rounded-xl self-start sm:self-auto">
+            <button type="button" data-mode="flashcard" class="mode-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm">
+              カード
+            </button>
+            <button type="button" data-mode="quiz" class="mode-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900">
+              4択テスト
+            </button>
+            <button type="button" data-mode="list" class="mode-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900">
+              赤シート一覧
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODE A: FLASHCARD -->
+      <div id="mode-flashcard" class="space-y-4">
+        <div class="flex items-center justify-between text-xs text-slate-500 px-1">
+          <span id="fc-progress-text" class="font-semibold">1 / 30</span>
+          <div class="flex items-center gap-3">
+            <span id="fc-requeue-badge" class="hidden px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 font-semibold">要復習キュー: 0</span>
+            <span>Space: めくる / ←→: 移動</span>
+          </div>
+        </div>
+        <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+          <div id="fc-progress-bar" class="h-full bg-indigo-600 transition-all duration-300" style="width: 3%;"></div>
+        </div>
+
+        <!-- Flashcard Container -->
+        <div id="fc-card-wrapper" class="perspective-1000 w-full max-w-2xl mx-auto">
+          <div id="fc-card-inner" class="relative w-full min-h-[300px] sm:min-h-[330px] preserve-3d transition-transform duration-300 cursor-pointer">
+            <!-- Front -->
+            <div class="absolute inset-0 backface-hidden bg-white rounded-3xl border border-slate-200 shadow-md p-6 sm:p-8 flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span id="fc-badge-source" class="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700">新出</span>
+                  <span id="fc-badge-rank" class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700">単語A</span>
+                  <span id="fc-badge-pos" class="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-50 text-slate-500 border border-slate-200">動詞</span>
+                </div>
+                <button type="button" id="btn-speak-front" class="w-10 h-10 rounded-full bg-indigo-50 text-indigo-600 hover:bg-indigo-100 flex items-center justify-center transition-colors" title="発音を聞く">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+                </button>
+              </div>
+
+              <div class="my-auto text-center py-6">
+                <p id="fc-word" class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight break-words">achieve</p>
+                <p id="fc-origin-day" class="text-xs text-amber-600 font-semibold mt-3 hidden">Day 1 からの復習問題</p>
+              </div>
+
+              <div class="text-center text-xs text-slate-400 font-medium">
+                カードをタップして意味を表示
+              </div>
+            </div>
+
+            <!-- Back -->
+            <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-indigo-50/60 to-white rounded-3xl border-2 border-indigo-200 shadow-md p-6 sm:p-8 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span id="fc-back-word" class="text-lg font-bold text-indigo-700">achieve</span>
+                  <span id="fc-back-pos" class="text-xs text-slate-500">動詞</span>
+                </div>
+                <button type="button" id="btn-speak-example" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+                  <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+                  例文音声
+                </button>
+              </div>
+
+              <div class="my-auto py-3 space-y-4">
+                <p id="fc-meaning" class="text-2xl sm:text-3xl font-extrabold text-slate-900 text-center">〜を達成する、成し遂げる</p>
+                <div class="bg-white/90 rounded-2xl border border-slate-200 p-4 space-y-1.5">
+                  <p id="fc-example" class="text-sm sm:text-base font-medium text-slate-800">She worked hard to achieve her goal.</p>
+                  <p id="fc-example-ja" class="text-xs sm:text-sm text-slate-500">彼女は目標を達成するために一生懸命働いた。</p>
+                </div>
+              </div>
+
+              <div class="text-center text-xs text-slate-400">
+                下のボタンで理解度を記録
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Flashcard Action Buttons -->
+        <div class="max-w-2xl mx-auto grid grid-cols-3 gap-3">
+          <button type="button" id="btn-fc-prev" class="py-3.5 px-4 rounded-2xl border border-slate-200 bg-white text-slate-700 font-bold text-sm hover:bg-slate-50 transition-colors">
+            ← 前へ
+          </button>
+          <button type="button" id="btn-fc-again" class="py-3.5 px-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 font-bold text-sm hover:bg-rose-100 transition-colors">
+            まだ不安 (再出題)
+          </button>
+          <button type="button" id="btn-fc-know" class="py-3.5 px-4 rounded-2xl bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-700 shadow-sm transition-colors">
+            覚えた！ →
+          </button>
+        </div>
+
+        <!-- Session Complete Banner -->
+        <div id="fc-done-banner" class="hidden max-w-2xl mx-auto bg-emerald-50 border border-emerald-200 rounded-2xl p-5 text-center space-y-3">
+          <p class="text-lg font-extrabold text-emerald-900">このセットのカードを一通り確認しました！</p>
+          <p class="text-xs sm:text-sm text-emerald-700">「4択テスト」で定着度をチェックするか、「この日を完了にする」を押して次へ進みましょう。</p>
+          <div class="flex flex-wrap justify-center gap-2 pt-1">
+            <button type="button" id="btn-fc-restart" class="px-4 py-2 rounded-xl bg-white border border-emerald-300 text-emerald-800 text-xs font-bold hover:bg-emerald-100">最初からもう一度</button>
+            <button type="button" id="btn-fc-to-quiz" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700">4択テストへ進む</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODE B: 4-CHOICE QUIZ -->
+      <div id="mode-quiz" class="hidden max-w-2xl mx-auto space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
+            <span id="quiz-progress">問題 1 / 30</span>
+            <div class="flex items-center gap-3">
+              <span class="text-emerald-600" id="quiz-score-live">正解: 0</span>
+              <span class="text-amber-600" id="quiz-streak-live">連続: 0</span>
+            </div>
+          </div>
+
+          <div class="text-center py-4 space-y-2">
+            <div class="flex justify-center gap-2">
+              <span id="quiz-badge-source" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700">新出</span>
+              <span id="quiz-badge-rank" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600">単語A</span>
+            </div>
+            <div class="flex items-center justify-center gap-2 pt-1">
+              <h2 id="quiz-word" class="text-3xl sm:text-4xl font-extrabold text-slate-900">achieve</h2>
+              <button type="button" id="btn-quiz-speak" class="w-9 h-9 rounded-full bg-slate-100 text-slate-600 hover:bg-indigo-50 hover:text-indigo-600 flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+              </button>
+            </div>
+            <p id="quiz-pos" class="text-xs text-slate-400">動詞</p>
+          </div>
+
+          <div id="quiz-options" class="grid grid-cols-1 gap-2.5">
+          </div>
+
+          <div id="quiz-feedback" class="hidden rounded-xl p-4 text-sm space-y-2">
+            <p id="quiz-feedback-title" class="font-bold"></p>
+            <p id="quiz-feedback-example" class="text-xs text-slate-600"></p>
+            <button type="button" id="btn-quiz-next" class="w-full mt-2 py-2.5 rounded-xl bg-slate-900 text-white font-bold text-xs sm:text-sm hover:bg-slate-800">
+              次の問題へ →
+            </button>
+          </div>
+        </div>
+
+        <!-- Quiz Result Summary -->
+        <div id="quiz-result" class="hidden bg-white rounded-2xl border border-slate-200 p-6 text-center space-y-4 shadow-sm">
+          <div class="w-14 h-14 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center mx-auto text-2xl font-extrabold">
+            ★
+          </div>
+          <div>
+            <h3 class="text-xl font-extrabold text-slate-900">4択テスト結果</h3>
+            <p id="quiz-result-score" class="text-3xl font-black text-indigo-600 mt-1">28 / 30 (93%)</p>
+          </div>
+          <div id="quiz-wrong-list" class="text-left space-y-2 max-h-60 overflow-y-auto">
+          </div>
+          <div class="flex flex-wrap justify-center gap-3 pt-2">
+            <button type="button" id="btn-quiz-retry" class="px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-xs sm:text-sm font-bold hover:bg-indigo-700">もう一度テストする</button>
+            <button type="button" id="btn-quiz-retry-wrong" class="hidden px-4 py-2.5 rounded-xl bg-rose-600 text-white text-xs sm:text-sm font-bold hover:bg-rose-700">間違えた問題だけ解く</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODE C: RED-SHEET LIST -->
+      <div id="mode-list" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3">
+          <p class="text-xs sm:text-sm text-slate-600">日本語訳を赤シートで隠して高速チェック。隠れた訳をタップするとその行だけ確認できます。</p>
+          <button type="button" id="btn-toggle-redsheet" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold hover:bg-rose-700 shadow-sm transition-colors">
+            赤シート：ON（訳を隠す）
+          </button>
+        </div>
+
+        <div id="list-container" class="space-y-4">
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: ROADMAP ==================== -->
+    <section id="view-roadmap" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">学習スケジュール（1日30語ペース）</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">旺文社『英検準2級 でる順パス単』出る度A・B（単語800語＋熟語400語＝全1,200語／40日間構成）に対応</p>
+          </div>
+          <div class="text-right">
+            <span id="roadmap-summary-text" class="text-sm font-bold text-indigo-600">現在 180語（6日分）搭載中</span>
+          </div>
+        </div>
+
+        <!-- Rank Progress Bars -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <p class="text-xs font-semibold text-slate-500">単語 でる度A</p>
+            <p id="stat-rank-wa" class="text-base font-extrabold text-slate-900 mt-0.5">0 / 60</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <p class="text-xs font-semibold text-slate-500">単語 でる度B</p>
+            <p id="stat-rank-wb" class="text-base font-extrabold text-slate-900 mt-0.5">0 / 60</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <p class="text-xs font-semibold text-slate-500">熟語 でる度A</p>
+            <p id="stat-rank-ia" class="text-base font-extrabold text-slate-900 mt-0.5">0 / 30</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <p class="text-xs font-semibold text-slate-500">熟語 でる度B</p>
+            <p id="stat-rank-ib" class="text-base font-extrabold text-slate-900 mt-0.5">0 / 30</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="roadmap-grid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-3">
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: WORDBOOK ==================== -->
+    <section id="view-wordbook" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col sm:flex-row gap-3">
+        <div class="relative flex-1">
+          <input type="text" id="wb-search" placeholder="英単語・熟語・日本語訳で検索..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </div>
+        <select id="wb-filter-rank" class="px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+          <option value="all">すべてのでる度</option>
+          <option value="単語A">単語 でる度A</option>
+          <option value="単語B">単語 でる度B</option>
+          <option value="熟語A">熟語 でる度A</option>
+          <option value="熟語B">熟語 でる度B</option>
+        </select>
+        <select id="wb-filter-status" class="px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+          <option value="all">すべての状態</option>
+          <option value="mastered">習得済み</option>
+          <option value="learning">学習中・要復習</option>
+          <option value="new">未学習</option>
+        </select>
+      </div>
+
+      <div id="wb-count-label" class="text-xs font-semibold text-slate-500 px-1">180語を表示中</div>
+
+      <div id="wb-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: DATA & SETTINGS ==================== -->
+    <section id="view-settings" class="hidden space-y-5">
+      <!-- Pace Settings -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <h2 class="text-base font-extrabold text-slate-900">出題ペース設定</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="setting-new-count" class="block text-xs font-semibold text-slate-600 mb-1">1日の新出単語数（標準：30語）</label>
+            <input type="number" id="setting-new-count" min="5" max="100" value="30" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label for="setting-review-count" class="block text-xs font-semibold text-slate-600 mb-1">前日までからのランダム復習数（標準：15語）</label>
+            <input type="number" id="setting-review-count" min="0" max="100" value="15" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+          </div>
+        </div>
+        <button type="button" id="btn-save-settings" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs sm:text-sm font-bold hover:bg-indigo-700">
+          設定を保存して反映
+        </button>
+      </div>
+
+      <!-- CSV Import -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-extrabold text-slate-900">単語・熟語データ インポート（CSV / TSV）</h2>
+            <p class="text-xs text-slate-500 mt-0.5">初期状態では英検準2級レベル（出る度A・B相当）の180語（6日分）を搭載しています。お手持ちのパス単リスト（最大1,200語＝40日分）を追加・差し替えできます。</p>
+          </div>
+          <button type="button" id="btn-download-sample-csv" class="shrink-0 px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-50">
+            サンプルCSV出力
+          </button>
+        </div>
+
+        <div class="text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-200 font-mono">
+          形式（1行1語、カンマまたはタブ区切り）：<br/>
+          単語/熟語, 品詞, でる度(単語A/単語B/熟語A/熟語B), 日本語訳, 例文(任意), 例文訳(任意)
+        </div>
+
+        <textarea id="csv-input" rows="5" placeholder="例:&#10;encourage,動詞,単語A,〜を励ます,My teacher encouraged me to try again.,先生はもう一度挑戦するよう励ましてくれた。&#10;take care of,熟語,熟語A,〜の世話をする,Please take care of my dog.,私の犬の世話をしてください。" class="w-full p-3 rounded-xl border border-slate-200 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <label class="cursor-pointer px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 hover:bg-slate-50">
+            CSVファイルを選択
+            <input type="file" id="csv-file-input" accept=".csv,.tsv,.txt" class="hidden" />
+          </label>
+          <button type="button" id="btn-import-append" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700">
+            末尾に追加する
+          </button>
+          <button type="button" id="btn-import-replace" class="px-4 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold hover:bg-slate-900">
+            このデータで差し替える
+          </button>
+        </div>
+      </div>
+
+      <!-- Danger Zone -->
+      <div class="bg-white rounded-2xl border border-rose-200 p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-extrabold text-rose-800">学習履歴・データの初期化</h2>
+          <p class="text-xs text-slate-500">完了した日数、習得ステータス、カスタム追加した単語を初期状態に戻します。</p>
+        </div>
+        <button type="button" id="btn-open-reset-modal" class="px-4 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold hover:bg-rose-100 shrink-0">
+          データをリセット
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- In-Page Confirmation Modal -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl space-y-4">
+      <h3 class="text-lg font-extrabold text-slate-900">学習データをリセットしますか？</h3>
+      <p class="text-sm text-slate-600">これまでの完了日数・単語の習得記録・インポートした単語がすべて初期化されます。この操作は取り消せません。</p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" id="btn-cancel-reset" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-50">キャンセル</button>
+        <button type="button" id="btn-confirm-reset" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold hover:bg-rose-700">リセットする</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-xl shadow-lg transition-opacity duration-200">
+    通知メッセージ
+  </div>
+
+  <script>
+    const DEFAULT_DECK = [
+      { id: 1, word: "achieve", pos: "動詞", rank: "単語A", meaning: "〜を達成する、成し遂げる", example: "She worked hard to achieve her goal.", exampleJa: "彼女は目標を達成するために一生懸命努力した。" },
+      { id: 2, word: "improve", pos: "動詞", rank: "単語A", meaning: "〜を向上させる、改善する", example: "Reading every day will improve your English.", exampleJa: "毎日読むことで英語力が向上します。" },
+      { id: 3, word: "encourage", pos: "動詞", rank: "単語A", meaning: "〜を励ます、勇気づける", example: "My parents encouraged me to study abroad.", exampleJa: "両親は私に留学するよう励ましてくれた。" },
+      { id: 4, word: "avoid", pos: "動詞", rank: "単語A", meaning: "〜を避ける", example: "Try to avoid eating too much sugar.", exampleJa: "砂糖を摂りすぎないようにしましょう。" },
+      { id: 5, word: "protect", pos: "動詞", rank: "単語A", meaning: "〜を守る、保護する", example: "We must protect endangered animals.", exampleJa: "私たちは絶滅危惧種を守らなければならない。" },
+      { id: 6, word: "reduce", pos: "動詞", rank: "単語A", meaning: "〜を減らす、削減する", example: "The city is trying to reduce plastic waste.", exampleJa: "その市はプラスチックごみを減らそうとしている。" },
+      { id: 7, word: "provide", pos: "動詞", rank: "単語A", meaning: "〜を提供する、与える", example: "The hotel provides free breakfast for guests.", exampleJa: "そのホテルは宿泊客に無料の朝食を提供している。" },
+      { id: 8, word: "suggest", pos: "動詞", rank: "単語A", meaning: "〜を提案する", example: "He suggested going to the museum.", exampleJa: "彼は博物館に行くことを提案した。" },
+      { id: 9, word: "develop", pos: "動詞", rank: "単語A", meaning: "〜を発達させる、開発する", example: "The company developed a new smartphone.", exampleJa: "その会社は新しいスマートフォンを開発した。" },
+      { id: 10, word: "allow", pos: "動詞", rank: "単語A", meaning: "〜を許す、可能にする", example: "Pets are not allowed in this building.", exampleJa: "この建物内ではペットは許可されていません。" },
+      { id: 11, word: "increase", pos: "動詞", rank: "単語A", meaning: "増える、〜を増やす", example: "The number of tourists has increased.", exampleJa: "観光客の数が増加している。" },
+      { id: 12, word: "create", pos: "動詞", rank: "単語A", meaning: "〜を創造する、作り出す", example: "She created a beautiful website.", exampleJa: "彼女は美しいウェブサイトを作った。" },
+      { id: 13, word: "produce", pos: "動詞", rank: "単語A", meaning: "〜を生産する、生み出す", example: "This factory produces electric cars.", exampleJa: "この工場は電気自動車を生産している。" },
+      { id: 14, word: "support", pos: "動詞", rank: "単語A", meaning: "〜を支持する、支える", example: "Thank you for supporting our team.", exampleJa: "私たちのチームを応援してくれてありがとう。" },
+      { id: 15, word: "expect", pos: "動詞", rank: "単語A", meaning: "〜を予期する、期待する", example: "I didn't expect to see you here.", exampleJa: "ここであなたに会うとは思わなかった。" },
+      { id: 16, word: "environment", pos: "名詞", rank: "単語A", meaning: "環境", example: "We should care about the natural environment.", exampleJa: "私たちは自然環境に関心を持つべきだ。" },
+      { id: 17, word: "experience", pos: "名詞", rank: "単語A", meaning: "経験、体験", example: "Volunteering was a great experience for me.", exampleJa: "ボランティアは私にとって素晴らしい経験だった。" },
+      { id: 18, word: "opportunity", pos: "名詞", rank: "単語A", meaning: "機会、チャンス", example: "Don't miss this opportunity to learn.", exampleJa: "この学ぶ機会を逃さないでください。" },
+      { id: 19, word: "benefit", pos: "名詞", rank: "単語A", meaning: "利益、恩恵", example: "Regular exercise has many health benefits.", exampleJa: "定期的な運動には多くの健康上の利点がある。" },
+      { id: 20, word: "knowledge", pos: "名詞", rank: "単語A", meaning: "知識", example: "She has a wide knowledge of history.", exampleJa: "彼女は歴史に関する幅広い知識を持っている。" },
+      { id: 21, word: "technology", pos: "名詞", rank: "単語A", meaning: "科学技術", example: "Modern technology makes life convenient.", exampleJa: "現代の技術は生活を便利にする。" },
+      { id: 22, word: "research", pos: "名詞", rank: "単語A", meaning: "研究、調査", example: "Scientists are doing research on sleep.", exampleJa: "科学者たちは睡眠について研究している。" },
+      { id: 23, word: "culture", pos: "名詞", rank: "単語A", meaning: "文化", example: "I'm interested in Japanese traditional culture.", exampleJa: "私は日本の伝統文化に興味がある。" },
+      { id: 24, word: "effort", pos: "名詞", rank: "単語A", meaning: "努力", example: "Success requires time and effort.", exampleJa: "成功には時間と努力が必要だ。" },
+      { id: 25, word: "purpose", pos: "名詞", rank: "単語A", meaning: "目的", example: "What is the purpose of your visit?", exampleJa: "ご訪問の目的は何ですか。" },
+      { id: 26, word: "population", pos: "名詞", rank: "単語A", meaning: "人口", example: "The population of this town is growing.", exampleJa: "この町の人口は増えている。" },
+      { id: 27, word: "education", pos: "名詞", rank: "単語A", meaning: "教育", example: "Education is important for every child.", exampleJa: "教育はすべての子どもにとって重要だ。" },
+      { id: 28, word: "communication", pos: "名詞", rank: "単語A", meaning: "意思疎通、コミュニケーション", example: "Good communication builds trust.", exampleJa: "良いコミュニケーションは信頼を築く。" },
+      { id: 29, word: "relationship", pos: "名詞", rank: "単語A", meaning: "関係、つながり", example: "They have a good relationship with neighbors.", exampleJa: "彼らは近所の人と良好な関係を築いている。" },
+      { id: 30, word: "government", pos: "名詞", rank: "単語A", meaning: "政府", example: "The government announced a new policy.", exampleJa: "政府は新しい政策を発表した。" },
+
+      { id: 31, word: "available", pos: "形容詞", rank: "単語A", meaning: "利用できる、入手可能な", example: "Free Wi-Fi is available in the lobby.", exampleJa: "ロビーでは無料Wi-Fiが利用できます。" },
+      { id: 32, word: "necessary", pos: "形容詞", rank: "単語A", meaning: "必要な", example: "Water is necessary for all living things.", exampleJa: "水はすべての生き物にとって必要だ。" },
+      { id: 33, word: "comfortable", pos: "形容詞", rank: "単語A", meaning: "快適な、心地よい", example: "These shoes are very comfortable to walk in.", exampleJa: "この靴はとても歩きやすく快適だ。" },
+      { id: 34, word: "convenient", pos: "形容詞", rank: "単語A", meaning: "便利な", example: "The station is in a convenient location.", exampleJa: "その駅は便利な場所にある。" },
+      { id: 35, word: "traditional", pos: "形容詞", rank: "単語A", meaning: "伝統的な", example: "Kyoto is famous for its traditional temples.", exampleJa: "京都は伝統的な寺院で有名だ。" },
+      { id: 36, word: "local", pos: "形容詞", rank: "単語A", meaning: "地元の、地域の", example: "We bought fresh vegetables at a local market.", exampleJa: "地元の市場で新鮮な野菜を買った。" },
+      { id: 37, word: "serious", pos: "形容詞", rank: "単語A", meaning: "深刻な、真剣な", example: "Air pollution is a serious problem.", exampleJa: "大気汚染は深刻な問題だ。" },
+      { id: 38, word: "similar", pos: "形容詞", rank: "単語A", meaning: "似ている、同様の", example: "Your bag is very similar to mine.", exampleJa: "あなたのバッグは私のによく似ている。" },
+      { id: 39, word: "common", pos: "形容詞", rank: "単語A", meaning: "共通の、一般的な", example: "That is a common mistake among beginners.", exampleJa: "それは初心者にありがちな間違いだ。" },
+      { id: 40, word: "ancient", pos: "形容詞", rank: "単語A", meaning: "古代の、昔の", example: "We visited ancient ruins in Greece.", exampleJa: "私たちはギリシャの古代遺跡を訪れた。" },
+      { id: 41, word: "recently", pos: "副詞", rank: "単語A", meaning: "最近", example: "Have you seen any good movies recently?", exampleJa: "最近何か良い映画を見ましたか。" },
+      { id: 42, word: "especially", pos: "副詞", rank: "単語A", meaning: "特に", example: "I love fruit, especially strawberries.", exampleJa: "私は果物、特にいちごが大好きだ。" },
+      { id: 43, word: "actually", pos: "副詞", rank: "単語A", meaning: "実際に、実は", example: "He looks strict, but he is actually kind.", exampleJa: "彼は厳しそうに見えるが、実は優しい。" },
+      { id: 44, word: "probably", pos: "副詞", rank: "単語A", meaning: "おそらく、たぶん", example: "It will probably rain this afternoon.", exampleJa: "今日の午後はたぶん雨が降るだろう。" },
+      { id: 45, word: "immediately", pos: "副詞", rank: "単語A", meaning: "すぐに、ただちに", example: "Please call me immediately if you arrive.", exampleJa: "到着したらすぐに電話してください。" },
+      { id: 46, word: "consider", pos: "動詞", rank: "単語A", meaning: "〜をよく考える、見なす", example: "We are considering moving to Osaka.", exampleJa: "私たちは大阪へ引っ越すことを検討している。" },
+      { id: 47, word: "recognize", pos: "動詞", rank: "単語A", meaning: "〜を認識する、見分ける", example: "I didn't recognize him at first.", exampleJa: "最初は彼が誰だか分からなかった。" },
+      { id: 48, word: "require", pos: "動詞", rank: "単語A", meaning: "〜を必要とする、要求する", example: "This job requires good computer skills.", exampleJa: "この仕事には高いパソコンスキルが必要だ。" },
+      { id: 49, word: "continue", pos: "動詞", rank: "単語A", meaning: "〜を続ける、続く", example: "The rain continued for three days.", exampleJa: "雨は3日間降り続いた。" },
+      { id: 50, word: "explain", pos: "動詞", rank: "単語A", meaning: "〜を説明する", example: "Could you explain how to use this app?", exampleJa: "このアプリの使い方を説明してもらえますか。" },
+      { id: 51, word: "prepare", pos: "動詞", rank: "単語A", meaning: "〜を準備する", example: "Students are preparing for the final exam.", exampleJa: "生徒たちは期末試験の準備をしている。" },
+      { id: 52, word: "discover", pos: "動詞", rank: "単語A", meaning: "〜を発見する", example: "Researchers discovered a new species of fish.", exampleJa: "研究者たちは新種の魚を発見した。" },
+      { id: 53, word: "offer", pos: "動詞", rank: "単語A", meaning: "〜を提供する、申し出る", example: "She offered to help me with my homework.", exampleJa: "彼女は宿題を手伝うと申し出てくれた。" },
+      { id: 54, word: "manage", pos: "動詞", rank: "単語A", meaning: "〜を管理する、なんとか〜する", example: "He manages a small bakery in town.", exampleJa: "彼は町で小さなパン屋を経営している。" },
+      { id: 55, word: "mention", pos: "動詞", rank: "単語A", meaning: "〜について言及する、述べる", example: "She didn't mention the meeting.", exampleJa: "彼女はその会議について触れなかった。" },
+      { id: 56, word: "depend", pos: "動詞", rank: "単語A", meaning: "頼る、〜次第である", example: "The plan depends on the weather.", exampleJa: "その計画は天気次第だ。" },
+      { id: 57, word: "include", pos: "動詞", rank: "単語A", meaning: "〜を含む", example: "The price includes tax and shipping.", exampleJa: "価格には税金と送料が含まれています。" },
+      { id: 58, word: "share", pos: "動詞", rank: "単語A", meaning: "〜を共有する、分け合う", example: "Let's share the pizza together.", exampleJa: "みんなでピザを分け合おう。" },
+      { id: 59, word: "solve", pos: "動詞", rank: "単語A", meaning: "〜を解決する、解く", example: "We found a way to solve the problem.", exampleJa: "私たちはその問題を解決する方法を見つけた。" },
+      { id: 60, word: "accept", pos: "動詞", rank: "単語A", meaning: "〜を受け入れる", example: "They accepted our invitation to dinner.", exampleJa: "彼らは夕食への招待を受け入れた。" },
+
+      { id: 61, word: "adapt", pos: "動詞", rank: "単語B", meaning: "適応する、〜を適合させる", example: "Animals adapt to changes in their habitat.", exampleJa: "動物は生息環境の変化に適応する。" },
+      { id: 62, word: "admire", pos: "動詞", rank: "単語B", meaning: "〜に感心する、尊敬する", example: "I really admire her patience.", exampleJa: "私は彼女の忍耐力に本当に感心している。" },
+      { id: 63, word: "announce", pos: "動詞", rank: "単語B", meaning: "〜を発表する、知らせる", example: "The school announced the winners today.", exampleJa: "学校は今日、受賞者を発表した。" },
+      { id: 64, word: "approach", pos: "動詞", rank: "単語B", meaning: "〜に近づく、取り組む", example: "Winter is approaching quickly.", exampleJa: "冬が急速に近づいている。" },
+      { id: 65, word: "arrange", pos: "動詞", rank: "単語B", meaning: "〜を手配する、並べる", example: "I'll arrange a meeting for tomorrow.", exampleJa: "明日の会議を手配します。" },
+      { id: 66, word: "attract", pos: "動詞", rank: "単語B", meaning: "〜を引きつける、魅了する", example: "The festival attracts thousands of visitors.", exampleJa: "その祭りは何千人もの観光客を引きつける。" },
+      { id: 67, word: "celebrate", pos: "動詞", rank: "単語B", meaning: "〜を祝う", example: "We celebrated her birthday at a cafe.", exampleJa: "私たちはカフェで彼女の誕生日を祝った。" },
+      { id: 68, word: "combine", pos: "動詞", rank: "単語B", meaning: "〜を組み合わせる、結合する", example: "Combine the flour and eggs in a bowl.", exampleJa: "ボウルで小麦粉と卵を混ぜ合わせてください。" },
+      { id: 69, word: "compare", pos: "動詞", rank: "単語B", meaning: "〜を比較する", example: "Compare the two products before buying.", exampleJa: "買う前に2つの商品を比較しなさい。" },
+      { id: 70, word: "complain", pos: "動詞", rank: "単語B", meaning: "不平を言う、苦情を述べる", example: "Customers complained about the slow service.", exampleJa: "客はサービスの遅さに苦情を言った。" },
+      { id: 71, word: "concentrate", pos: "動詞", rank: "単語B", meaning: "集中する", example: "Turn off the TV so I can concentrate.", exampleJa: "集中できるようにテレビを消して。" },
+      { id: 72, word: "confirm", pos: "動詞", rank: "単語B", meaning: "〜を確認する、裏付ける", example: "Please confirm your flight reservation.", exampleJa: "フライトの予約を確認してください。" },
+      { id: 73, word: "connect", pos: "動詞", rank: "単語B", meaning: "〜をつなぐ、接続する", example: "This bridge connects the two islands.", exampleJa: "この橋は2つの島をつないでいる。" },
+      { id: 74, word: "contain", pos: "動詞", rank: "単語B", meaning: "〜を含む、入っている", example: "Does this drink contain caffeine?", exampleJa: "この飲み物にはカフェインが入っていますか。" },
+      { id: 75, word: "damage", pos: "動詞", rank: "単語B", meaning: "〜に損害を与える、傷つける", example: "The typhoon damaged many roofs.", exampleJa: "台風は多くの屋根に被害を与えた。" },
+      { id: 76, word: "ability", pos: "名詞", rank: "単語B", meaning: "能力、才能", example: "She has the ability to speak three languages.", exampleJa: "彼女には3言語を話す能力がある。" },
+      { id: 77, word: "advantage", pos: "名詞", rank: "単語B", meaning: "利点、強み", example: "Living near a park is a big advantage.", exampleJa: "公園の近くに住むことは大きな利点だ。" },
+      { id: 78, word: "behavior", pos: "名詞", rank: "単語B", meaning: "行動、ふるまい", example: "The teacher praised his polite behavior.", exampleJa: "先生は彼の礼儀正しいふるまいを褒めた。" },
+      { id: 79, word: "challenge", pos: "名詞", rank: "単語B", meaning: "挑戦、課題", example: "Learning kanji is a fun challenge.", exampleJa: "漢字を学ぶことは楽しい挑戦だ。" },
+      { id: 80, word: "citizen", pos: "名詞", rank: "単語B", meaning: "市民、国民", example: "Every citizen can use the public library.", exampleJa: "すべての市民が公立図書館を利用できる。" },
+      { id: 81, word: "climate", pos: "名詞", rank: "単語B", meaning: "気候", example: "This region has a mild climate.", exampleJa: "この地域は温暖な気候だ。" },
+      { id: 82, word: "community", pos: "名詞", rank: "単語B", meaning: "地域社会、コミュニティ", example: "Volunteers help keep the community clean.", exampleJa: "ボランティアは地域を清潔に保つ手助けをしている。" },
+      { id: 83, word: "condition", pos: "名詞", rank: "単語B", meaning: "状態、条件", example: "The used bike is in excellent condition.", exampleJa: "その中古自転車はとても良い状態だ。" },
+      { id: 84, word: "confidence", pos: "名詞", rank: "単語B", meaning: "自信、信頼", example: "Practice gave him confidence on stage.", exampleJa: "練習によって彼はステージ上で自信がついた。" },
+      { id: 85, word: "customer", pos: "名詞", rank: "単語B", meaning: "顧客、お客", example: "The shop is always full of customers.", exampleJa: "その店はいつもお客でいっぱいだ。" },
+      { id: 86, word: "decision", pos: "名詞", rank: "単語B", meaning: "決定、決断", example: "It was a difficult decision to make.", exampleJa: "それは下すのが難しい決断だった。" },
+      { id: 87, word: "detail", pos: "名詞", rank: "単語B", meaning: "詳細、細部", example: "Please tell me the details of the plan.", exampleJa: "その計画の詳細を教えてください。" },
+      { id: 88, word: "device", pos: "名詞", rank: "単語B", meaning: "装置、機器", example: "This small device measures your heart rate.", exampleJa: "この小さな機器は心拍数を測る。" },
+      { id: 89, word: "disease", pos: "名詞", rank: "単語B", meaning: "病気", example: "Clean water helps prevent disease.", exampleJa: "きれいな水は病気を防ぐのに役立つ。" },
+      { id: 90, word: "economy", pos: "名詞", rank: "単語B", meaning: "経済", example: "Tourism supports the local economy.", exampleJa: "観光業は地域経済を支えている。" },
+
+      { id: 91, word: "efficient", pos: "形容詞", rank: "単語B", meaning: "効率的な", example: "We need a more efficient way to study.", exampleJa: "もっと効率的な勉強方法が必要だ。" },
+      { id: 92, word: "essential", pos: "形容詞", rank: "単語B", meaning: "不可欠な、極めて重要な", example: "Sleep is essential for good health.", exampleJa: "睡眠は健康のために不可欠だ。" },
+      { id: 93, word: "familiar", pos: "形容詞", rank: "単語B", meaning: "よく知られた、親しみのある", example: "This song sounds familiar to me.", exampleJa: "この曲は聞き覚えがある。" },
+      { id: 94, word: "flexible", pos: "形容詞", rank: "単語B", meaning: "柔軟な、融通の利く", example: "The company offers flexible working hours.", exampleJa: "その会社は柔軟な勤務時間を提供している。" },
+      { id: 95, word: "independent", pos: "形容詞", rank: "単語B", meaning: "独立した、自立した", example: "She became financially independent at 22.", exampleJa: "彼女は22歳で経済的に自立した。" },
+      { id: 96, word: "positive", pos: "形容詞", rank: "単語B", meaning: "前向きな、肯定的な", example: "Try to keep a positive attitude.", exampleJa: "前向きな姿勢を保つようにしよう。" },
+      { id: 97, word: "negative", pos: "形容詞", rank: "単語B", meaning: "否定的な、悪影響のある", example: "Lack of sleep has a negative effect.", exampleJa: "睡眠不足は悪影響を及ぼす。" },
+      { id: 98, word: "practical", pos: "形容詞", rank: "単語B", meaning: "実用的な、実践的な", example: "The book gives practical advice for travelers.", exampleJa: "その本は旅行者に実用的な助言を与えてくれる。" },
+      { id: 99, word: "rare", pos: "形容詞", rank: "単語B", meaning: "珍しい、まれな", example: "It is rare to see snow in this area.", exampleJa: "この地域で雪を見るのは珍しい。" },
+      { id: 100, word: "reliable", pos: "形容詞", rank: "単語B", meaning: "信頼できる、頼りになる", example: "Trains in Japan are very reliable.", exampleJa: "日本の電車はとても信頼性が高い。" },
+      { id: 101, word: "responsible", pos: "形容詞", rank: "単語B", meaning: "責任がある", example: "You are responsible for your own actions.", exampleJa: "あなたは自分の行動に責任がある。" },
+      { id: 102, word: "unique", pos: "形容詞", rank: "単語B", meaning: "独自の、ユニークな", example: "Each artist has a unique style.", exampleJa: "それぞれの芸術家には独自のスタイルがある。" },
+      { id: 103, word: "valuable", pos: "形容詞", rank: "単語B", meaning: "貴重な、価値のある", example: "Time is our most valuable resource.", exampleJa: "時間は私たちの最も貴重な資源だ。" },
+      { id: 104, word: "effective", pos: "形容詞", rank: "単語B", meaning: "効果的な", example: "Flashcards are an effective study tool.", exampleJa: "フラッシュカードは効果的な学習ツールだ。" },
+      { id: 105, word: "accurate", pos: "形容詞", rank: "単語B", meaning: "正確な", example: "Please check if the data is accurate.", exampleJa: "データが正確かどうか確認してください。" },
+      { id: 106, word: "gradually", pos: "副詞", rank: "単語B", meaning: "徐々に、だんだん", example: "The weather gradually became warmer.", exampleJa: "天気は徐々に暖かくなった。" },
+      { id: 107, word: "extremely", pos: "副詞", rank: "単語B", meaning: "非常に、極めて", example: "It was extremely cold last night.", exampleJa: "昨夜は非常に寒かった。" },
+      { id: 108, word: "fortunately", pos: "副詞", rank: "単語B", meaning: "幸運にも", example: "Fortunately, nobody was hurt in the accident.", exampleJa: "幸運にもその事故でけが人はいなかった。" },
+      { id: 109, word: "obviously", pos: "副詞", rank: "単語B", meaning: "明らかに", example: "He was obviously tired after the marathon.", exampleJa: "マラソンのあと彼は明らかに疲れていた。" },
+      { id: 110, word: "unfortunately", pos: "副詞", rank: "単語B", meaning: "残念ながら、あいにく", example: "Unfortunately, the concert was canceled.", exampleJa: "残念ながらコンサートは中止になった。" },
+      { id: 111, word: "influence", pos: "名詞", rank: "単語B", meaning: "影響、影響力", example: "Music has a strong influence on my mood.", exampleJa: "音楽は私の気分に強い影響を与える。" },
+      { id: 112, word: "material", pos: "名詞", rank: "単語B", meaning: "材料、素材、資料", example: "This jacket is made of recycled material.", exampleJa: "このジャケットはリサイクル素材で作られている。" },
+      { id: 113, word: "method", pos: "名詞", rank: "単語B", meaning: "方法、やり方", example: "We tried a new method of teaching.", exampleJa: "私たちは新しい指導法を試した。" },
+      { id: 114, word: "opinion", pos: "名詞", rank: "単語B", meaning: "意見", example: "Everyone has a right to express an opinion.", exampleJa: "誰にでも意見を述べる権利がある。" },
+      { id: 115, word: "patient", pos: "名詞", rank: "単語B", meaning: "患者（形容詞：我慢強い）", example: "The doctor spoke kindly to the patient.", exampleJa: "医者は患者に優しく話しかけた。" },
+      { id: 116, word: "resource", pos: "名詞", rank: "単語B", meaning: "資源、資料", example: "We shouldn't waste natural resources.", exampleJa: "私たちは天然資源を無駄にすべきではない。" },
+      { id: 117, word: "schedule", pos: "名詞", rank: "単語B", meaning: "予定、スケジュール", example: "My schedule is very tight this week.", exampleJa: "今週のスケジュールはとても詰まっている。" },
+      { id: 118, word: "situation", pos: "名詞", rank: "単語B", meaning: "状況、事態", example: "Stay calm in an emergency situation.", exampleJa: "緊急事態では落ち着いて行動しなさい。" },
+      { id: 119, word: "skill", pos: "名詞", rank: "単語B", meaning: "技能、スキル", example: "Cooking is a useful life skill.", exampleJa: "料理は役に立つ生活スキルだ。" },
+      { id: 120, word: "tradition", pos: "名詞", rank: "単語B", meaning: "伝統", example: "We want to pass down this local tradition.", exampleJa: "私たちはこの地元の伝統を受け継いでいきたい。" },
+
+      { id: 121, word: "take care of", pos: "熟語", rank: "熟語A", meaning: "〜の世話をする、〜に気をつける", example: "She takes care of her little brother.", exampleJa: "彼女は弟の世話をしている。" },
+      { id: 122, word: "look forward to", pos: "熟語", rank: "熟語A", meaning: "〜を楽しみに待つ", example: "I'm looking forward to seeing you soon.", exampleJa: "近いうちにあなたに会えるのを楽しみにしています。" },
+      { id: 123, word: "be interested in", pos: "熟語", rank: "熟語A", meaning: "〜に興味がある", example: "Are you interested in photography?", exampleJa: "あなたは写真に興味がありますか。" },
+      { id: 124, word: "take part in", pos: "熟語", rank: "熟語A", meaning: "〜に参加する", example: "Over 200 students took part in the event.", exampleJa: "200人以上の生徒がその行事に参加した。" },
+      { id: 125, word: "get used to", pos: "熟語", rank: "熟語A", meaning: "〜に慣れる", example: "It took time to get used to the cold weather.", exampleJa: "寒い気候に慣れるのに時間がかかった。" },
+      { id: 126, word: "give up", pos: "熟語", rank: "熟語A", meaning: "あきらめる、〜をやめる", example: "Never give up on your dreams.", exampleJa: "決して夢をあきらめないで。" },
+      { id: 127, word: "find out", pos: "熟語", rank: "熟語A", meaning: "〜を見つけ出す、知る", example: "Let's find out what time the train leaves.", exampleJa: "電車が何時に出るか調べよう。" },
+      { id: 128, word: "make a decision", pos: "熟語", rank: "熟語A", meaning: "決定を下す", example: "You need to make a decision by Friday.", exampleJa: "金曜日までに決断を下す必要がある。" },
+      { id: 129, word: "be proud of", pos: "熟語", rank: "熟語A", meaning: "〜を誇りに思う", example: "We are proud of our school's team.", exampleJa: "私たちは学校のチームを誇りに思っている。" },
+      { id: 130, word: "in order to", pos: "熟語", rank: "熟語A", meaning: "〜するために", example: "I woke up early in order to catch the first bus.", exampleJa: "始発バスに乗るために早起きした。" },
+      { id: 131, word: "instead of", pos: "熟語", rank: "熟語A", meaning: "〜の代わりに", example: "Let's walk instead of taking a taxi.", exampleJa: "タクシーに乗る代わりに歩こう。" },
+      { id: 132, word: "according to", pos: "熟語", rank: "熟語A", meaning: "〜によると", example: "According to the weather forecast, it will be sunny.", exampleJa: "天気予報によると、晴れるそうだ。" },
+      { id: 133, word: "run out of", pos: "熟語", rank: "熟語A", meaning: "〜を使い果たす、切らす", example: "We ran out of milk this morning.", exampleJa: "今朝牛乳を切らしてしまった。" },
+      { id: 134, word: "come up with", pos: "熟語", rank: "熟語A", meaning: "（アイデアなど）を思いつく", example: "She came up with a brilliant idea.", exampleJa: "彼女は素晴らしいアイデアを思いついた。" },
+      { id: 135, word: "be famous for", pos: "熟語", rank: "熟語A", meaning: "〜で有名である", example: "Hokkaido is famous for its delicious seafood.", exampleJa: "北海道はおいしい海産物で有名だ。" },
+      { id: 136, word: "pay attention to", pos: "熟語", rank: "熟語A", meaning: "〜に注意を払う", example: "Please pay attention to the safety rules.", exampleJa: "安全ルールに注意を払ってください。" },
+      { id: 137, word: "depend on", pos: "熟語", rank: "熟語A", meaning: "〜に頼る、〜次第である", example: "Success depends on how hard you work.", exampleJa: "成功はどれだけ努力するか次第だ。" },
+      { id: 138, word: "turn down", pos: "熟語", rank: "熟語A", meaning: "（音量・申し出など）を下げる、断る", example: "Could you turn down the music a little?", exampleJa: "音楽を少し小さくしてもらえますか。" },
+      { id: 139, word: "put off", pos: "熟語", rank: "熟語A", meaning: "〜を延期する", example: "They decided to put off the trip until May.", exampleJa: "彼らは旅行を5月まで延期することにした。" },
+      { id: 140, word: "take place", pos: "熟語", rank: "熟語A", meaning: "行われる、開催される", example: "The ceremony will take place in the gym.", exampleJa: "式典は体育館で行われます。" },
+      { id: 141, word: "be worried about", pos: "熟語", rank: "熟語A", meaning: "〜について心配している", example: "Don't be worried about the test.", exampleJa: "テストのことは心配しないで。" },
+      { id: 142, word: "deal with", pos: "熟語", rank: "熟語A", meaning: "〜に対処する、〜を扱う", example: "How do you deal with stress?", exampleJa: "どうやってストレスに対処していますか。" },
+      { id: 143, word: "as a result", pos: "熟語", rank: "熟語A", meaning: "その結果", example: "He practiced daily; as a result, he won.", exampleJa: "彼は毎日練習し、その結果優勝した。" },
+      { id: 144, word: "for example", pos: "熟語", rank: "熟語A", meaning: "例えば", example: "Many fruits, for example apples, are rich in fiber.", exampleJa: "リンゴなど多くの果物は食物繊維が豊富だ。" },
+      { id: 145, word: "in addition to", pos: "熟語", rank: "熟語A", meaning: "〜に加えて", example: "In addition to English, she speaks French.", exampleJa: "英語に加えて、彼女はフランス語も話す。" },
+      { id: 146, word: "get along with", pos: "熟語", rank: "熟語A", meaning: "〜と仲良くやっていく", example: "I get along well with my classmates.", exampleJa: "私はクラスメイトと仲良くやっている。" },
+      { id: 147, word: "belong to", pos: "熟語", rank: "熟語A", meaning: "〜に所属している、〜のものである", example: "I belong to the tennis club.", exampleJa: "私はテニス部に所属している。" },
+      { id: 148, word: "be able to", pos: "熟語", rank: "熟語A", meaning: "〜することができる", example: "Will you be able to join us tonight?", exampleJa: "今夜私たちと合流できますか。" },
+      { id: 149, word: "have a good time", pos: "熟語", rank: "熟語A", meaning: "楽しい時間を過ごす", example: "Did you have a good time at the party?", exampleJa: "パーティーで楽しい時間を過ごせましたか。" },
+      { id: 150, word: "at the same time", pos: "熟語", rank: "熟語A", meaning: "同時に", example: "Don't try to do two things at the same time.", exampleJa: "一度に2つのことをしようとしないで。" },
+
+      { id: 151, word: "carry out", pos: "熟語", rank: "熟語B", meaning: "〜を実行する、遂行する", example: "Scientists carried out a new experiment.", exampleJa: "科学者たちは新しい実験を行った。" },
+      { id: 152, word: "figure out", pos: "熟語", rank: "熟語B", meaning: "〜を理解する、解決策を見つけ出す", example: "I finally figured out how the machine works.", exampleJa: "その機械の仕組みがようやく分かった。" },
+      { id: 153, word: "keep in touch with", pos: "熟語", rank: "熟語B", meaning: "〜と連絡を取り合う", example: "Let's keep in touch with each other after graduation.", exampleJa: "卒業後もお互いに連絡を取り合おう。" },
+      { id: 154, word: "make sure", pos: "熟語", rank: "熟語B", meaning: "確かめる、必ず〜する", example: "Make sure you lock the door before leaving.", exampleJa: "出かける前に必ず鍵を閉めてください。" },
+      { id: 155, word: "on the other hand", pos: "熟語", rank: "熟語B", meaning: "一方で、他方では", example: "City life is convenient. On the other hand, it is noisy.", exampleJa: "都会の生活は便利だ。一方で騒がしい。" },
+      { id: 156, word: "point out", pos: "熟語", rank: "熟語B", meaning: "〜を指摘する", example: "She pointed out a small error in my report.", exampleJa: "彼女は私のレポートの小さな誤りを指摘した。" },
+      { id: 157, word: "set up", pos: "熟語", rank: "熟語B", meaning: "〜を設立する、設置する", example: "They set up a tent near the lake.", exampleJa: "彼らは湖の近くにテントを設営した。" },
+      { id: 158, word: "show up", pos: "熟語", rank: "熟語B", meaning: "現れる、姿を見せる", example: "He didn't show up at the meeting on time.", exampleJa: "彼は時間通りに会議に姿を見せなかった。" },
+      { id: 159, word: "take advantage of", pos: "熟語", rank: "熟語B", meaning: "〜を利用する、活用する", example: "Take advantage of the library's free resources.", exampleJa: "図書館の無料資料をぜひ活用してください。" },
+      { id: 160, word: "used to", pos: "熟語", rank: "熟語B", meaning: "以前はよく〜したものだ", example: "I used to play soccer every weekend.", exampleJa: "以前は毎週末サッカーをしていたものだ。" },
+      { id: 161, word: "be supposed to", pos: "熟語", rank: "熟語B", meaning: "〜することになっている", example: "The train is supposed to arrive at 9:00.", exampleJa: "電車は9時に到着することになっている。" },
+      { id: 162, word: "break down", pos: "熟語", rank: "熟語B", meaning: "故障する、分解する", example: "Our car broke down on the highway.", exampleJa: "高速道路で私たちの車が故障した。" },
+      { id: 163, word: "bring up", pos: "熟語", rank: "熟語B", meaning: "（子ども）を育てる、（話題）を持ち出す", example: "She was brought up by her grandparents.", exampleJa: "彼女は祖父母に育てられた。" },
+      { id: 164, word: "call off", pos: "熟語", rank: "熟語B", meaning: "〜を中止する", example: "The baseball game was called off due to rain.", exampleJa: "野球の試合は雨のため中止になった。" },
+      { id: 165, word: "catch up with", pos: "熟語", rank: "熟語B", meaning: "〜に追いつく", example: "Walk faster, or we won't catch up with them.", exampleJa: "もっと速く歩かないと、彼らに追いつけないよ。" },
+      { id: 166, word: "consist of", pos: "熟語", rank: "熟語B", meaning: "〜から成り立つ", example: "The committee consists of ten members.", exampleJa: "その委員会は10人のメンバーから成り立っている。" },
+      { id: 167, word: "cut down on", pos: "熟語", rank: "熟語B", meaning: "〜を減らす、切り詰める", example: "I'm trying to cut down on coffee.", exampleJa: "コーヒーを控えるようにしている。" },
+      { id: 168, word: "end up", pos: "熟語", rank: "熟語B", meaning: "結局〜になる", example: "We got lost and ended up at the wrong station.", exampleJa: "道に迷って結局違う駅に着いてしまった。" },
+      { id: 169, word: "fall behind", pos: "熟語", rank: "熟語B", meaning: "遅れをとる", example: "I don't want to fall behind in my studies.", exampleJa: "勉強で遅れをとりたくない。" },
+      { id: 170, word: "focus on", pos: "熟語", rank: "熟語B", meaning: "〜に集中する、焦点を当てる", example: "Let's focus on the most important task first.", exampleJa: "まず最も重要な課題に集中しよう。" },
+      { id: 171, word: "hand in", pos: "熟語", rank: "熟語B", meaning: "〜を提出する", example: "Please hand in your essay by Monday.", exampleJa: "月曜日までにエッセイを提出してください。" },
+      { id: 172, word: "in fact", pos: "熟語", rank: "熟語B", meaning: "実は、実際は", example: "It looks easy, but in fact it's quite hard.", exampleJa: "簡単そうに見えるが、実際はかなり難しい。" },
+      { id: 173, word: "lead to", pos: "熟語", rank: "熟語B", meaning: "〜につながる、〜を引き起こす", example: "Lack of exercise can lead to health problems.", exampleJa: "運動不足は健康問題につながることがある。" },
+      { id: 174, word: "look up to", pos: "熟語", rank: "熟語B", meaning: "〜を尊敬する", example: "Young players look up to the team captain.", exampleJa: "若い選手たちはチームのキャプテンを尊敬している。" },
+      { id: 175, word: "make a difference", pos: "熟語", rank: "熟語B", meaning: "変化をもたらす、重要である", example: "Even small actions can make a difference.", exampleJa: "小さな行動でも変化をもたらすことができる。" },
+      { id: 176, word: "no longer", pos: "熟語", rank: "熟語B", meaning: "もはや〜ない", example: "That old bookstore is no longer open.", exampleJa: "あの古い本屋はもう営業していない。" },
+      { id: 177, word: "prevent A from B", pos: "熟語", rank: "熟語B", meaning: "AがBするのを防ぐ", example: "Bad weather prevented us from going hiking.", exampleJa: "悪天候のせいでハイキングに行けなかった。" },
+      { id: 178, word: "result in", pos: "熟語", rank: "熟語B", meaning: "結果として〜になる", example: "His carelessness resulted in a big mistake.", exampleJa: "彼の不注意が大きなミスにつながった。" },
+      { id: 179, word: "stand for", pos: "熟語", rank: "熟語B", meaning: "〜を表す、意味する", example: "What do the letters UN stand for?", exampleJa: "UNという文字は何を表していますか。" },
+      { id: 180, word: "work out", pos: "熟語", rank: "熟語B", meaning: "運動する、うまくいく、解決する", example: "Everything will work out fine in the end.", exampleJa: "最後にはすべてうまくいくよ。" }
+    ];
+
+    const STORAGE_KEY = 'passtan_pre2_ab_state_v1';
+
+    let state = {
+      deck: [...DEFAULT_DECK],
+      currentDay: 1,
+      completedDays: [],
+      masteredIds: [],
+      learningIds: [],
+      settings: {
+        newPerDay: 30,
+        reviewPerDay: 15
+      },
+      dailyReviewCache: {},
+      activeTab: 'today',
+      studyMode: 'flashcard',
+      scope: 'all',
+      redSheetOn: true
+    };
+
+    let sessionQueue = [];
+    let fcIndex = 0;
+    let fcFlipped = false;
+    let fcRequeueCount = 0;
+
+    let quizItems = [];
+    let quizIndex = 0;
+    let quizScore = 0;
+    let quizStreak = 0;
+    let quizAnswered = false;
+    let quizWrongItems = [];
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.deck) && parsed.deck.length > 0) {
+            state.deck = parsed.deck;
+          }
+          if (typeof parsed.currentDay === 'number') state.currentDay = parsed.currentDay;
+          if (Array.isArray(parsed.completedDays)) state.completedDays = parsed.completedDays;
+          if (Array.isArray(parsed.masteredIds)) state.masteredIds = parsed.masteredIds;
+          if (Array.isArray(parsed.learningIds)) state.learningIds = parsed.learningIds;
+          if (parsed.settings) {
+            state.settings.newPerDay = Math.max(5, Math.min(100, Number(parsed.settings.newPerDay) || 30));
+            state.settings.reviewPerDay = Math.max(0, Math.min(100, Number(parsed.settings.reviewPerDay) || 15));
+          }
+          if (parsed.dailyReviewCache && typeof parsed.dailyReviewCache === 'object') {
+            state.dailyReviewCache = parsed.dailyReviewCache;
+          }
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        const toSave = {
+          deck: state.deck,
+          currentDay: state.currentDay,
+          completedDays: state.completedDays,
+          masteredIds: state.masteredIds,
+          learningIds: state.learningIds,
+          settings: state.settings,
+          dailyReviewCache: state.dailyReviewCache
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+      } catch (e) {}
+    }
+
+    function getTotalDays() {
+      return Math.max(1, Math.ceil(state.deck.length / state.settings.newPerDay));
+    }
+
+    function getNewWordsForDay(day) {
+      const start = (day - 1) * state.settings.newPerDay;
+      const end = start + state.settings.newPerDay;
+      return state.deck.slice(start, end).map(w => ({ ...w, _source: 'new', _originDay: day }));
+    }
+
+    function getPreviousPoolForDay(day) {
+      if (day <= 1) return [];
+      const end = (day - 1) * state.settings.newPerDay;
+      return state.deck.slice(0, end);
+    }
+
+    function pickRandomReviewIds(day) {
+      const pool = getPreviousPoolForDay(day);
+      if (pool.length === 0 || state.settings.reviewPerDay === 0) return [];
+      const count = Math.min(state.settings.reviewPerDay, pool.length);
+      const shuffled = [...pool];
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+      return shuffled.slice(0, count).map(w => w.id);
+    }
+
+    function getReviewWordsForDay(day, forceReshuffle = false) {
+      if (day <= 1 || state.settings.reviewPerDay === 0) return [];
+      const key = `${day}_${state.settings.newPerDay}_${state.settings.reviewPerDay}`;
+      if (forceReshuffle || !Array.isArray(state.dailyReviewCache[key])) {
+        state.dailyReviewCache[key] = pickRandomReviewIds(day);
+        saveState();
+      }
+      const ids = state.dailyReviewCache[key];
+      const mapById = new Map(state.deck.map((w, idx) => [w.id, { w, idx }]));
+      const result = [];
+      for (const id of ids) {
+        const entry = mapById.get(id);
+        if (entry && entry.idx < (day - 1) * state.settings.newPerDay) {
+          const originDay = Math.floor(entry.idx / state.settings.newPerDay) + 1;
+          result.push({ ...entry.w, _source: 'review', _originDay: originDay });
+        }
+      }
+      if (result.length === 0 && getPreviousPoolForDay(day).length > 0 && !forceReshuffle) {
+        return getReviewWordsForDay(day, true);
+      }
+      return result;
+    }
+
+    function getDailyBundle(day) {
+      const reviewWords = getReviewWordsForDay(day);
+      const newWords = getNewWordsForDay(day);
+      return { reviewWords, newWords, all: [...reviewWords, ...newWords] };
+    }
+
+    function speakText(text) {
+      try {
+        if (!('speechSynthesis' in window)) {
+          showToast('このブラウザは音声読み上げに対応していません');
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        utter.rate = 0.92;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('hidden');
+      }, 2600);
+    }
+
+    function renderHeaderStats() {
+      document.getElementById('header-completed-days').textContent = `${state.completedDays.length}日完了`;
+      document.getElementById('header-mastered-count').textContent = `${state.masteredIds.length} / ${state.deck.length} 習得`;
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.classList.toggle('border-indigo-600', active);
+        btn.classList.toggle('text-indigo-600', active);
+        btn.classList.toggle('border-transparent', !active);
+        btn.classList.toggle('text-slate-500', !active);
+      });
+      ['today', 'roadmap', 'wordbook', 'settings'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tabName);
+      });
+      if (tabName === 'roadmap') renderRoadmap();
+      if (tabName === 'wordbook') renderWordbook();
+      if (tabName === 'settings') renderSettings();
+      if (tabName === 'today') renderToday();
+    }
+
+    function buildSessionQueue() {
+      const bundle = getDailyBundle(state.currentDay);
+      if (state.scope === 'review') {
+        sessionQueue = [...bundle.reviewWords];
+      } else if (state.scope === 'new') {
+        sessionQueue = [...bundle.newWords];
+      } else {
+        sessionQueue = [...bundle.all];
+      }
+      fcIndex = 0;
+      fcFlipped = false;
+      fcRequeueCount = 0;
+    }
+
+    function renderToday() {
+      const totalDays = getTotalDays();
+      if (state.currentDay > totalDays) state.currentDay = totalDays;
+      if (state.currentDay < 1) state.currentDay = 1;
+
+      const bundle = getDailyBundle(state.currentDay);
+      const isCompleted = state.completedDays.includes(state.currentDay);
+
+      document.getElementById('today-day-label').textContent = `Day ${state.currentDay}`;
+      const badge = document.getElementById('today-status-badge');
+      if (isCompleted) {
+        badge.textContent = '完了済み';
+        badge.className = 'px-2.5 py-0.5 text-xs font-bold rounded-full bg-emerald-100 text-emerald-700';
+      } else {
+        badge.textContent = '学習中';
+        badge.className = 'px-2.5 py-0.5 text-xs font-bold rounded-full bg-indigo-100 text-indigo-700';
+      }
+
+      if (state.currentDay === 1) {
+        document.getElementById('today-subtitle').textContent = `初日：新出 ${bundle.newWords.length}語（復習なし）`;
+      } else {
+        document.getElementById('today-subtitle').textContent =
+          `Day 1〜${state.currentDay - 1}からのランダム復習 ${bundle.reviewWords.length}語 ＋ 新出 ${bundle.newWords.length}語`;
+      }
+
+      document.getElementById('btn-prev-day').disabled = state.currentDay <= 1;
+      document.getElementById('btn-next-day').disabled = state.currentDay >= totalDays;
+      document.getElementById('btn-reshuffle-review').classList.toggle('hidden', state.currentDay <= 1 || state.settings.reviewPerDay === 0);
+
+      const completeBtn = document.getElementById('btn-complete-day');
+      completeBtn.textContent = isCompleted ? '完了を取り消す' : 'この日を完了にする';
+      completeBtn.className = isCompleted
+        ? 'inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs sm:text-sm font-bold transition-colors'
+        : 'inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-colors';
+
+      document.getElementById('count-all').textContent = bundle.all.length;
+      document.getElementById('count-review').textContent = bundle.reviewWords.length;
+      document.getElementById('count-new').textContent = bundle.newWords.length;
+
+      const reviewScopeBtn = document.getElementById('btn-scope-review');
+      reviewScopeBtn.disabled = bundle.reviewWords.length === 0;
+      reviewScopeBtn.classList.toggle('opacity-40', bundle.reviewWords.length === 0);
+      if (state.scope === 'review' && bundle.reviewWords.length === 0) {
+        state.scope = 'all';
+      }
+
+      document.querySelectorAll('.scope-btn').forEach(btn => {
+        const s = btn.dataset.scope;
+        const active = s === state.scope;
+        if (s === 'all') {
+          btn.className = active
+            ? 'scope-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-900 text-white'
+            : 'scope-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200';
+        } else if (s === 'review') {
+          btn.className = active
+            ? 'scope-btn px-3 py-1.5 rounded-lg font-semibold bg-amber-500 text-white shadow-sm'
+            : 'scope-btn px-3 py-1.5 rounded-lg font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100';
+        } else {
+          btn.className = active
+            ? 'scope-btn px-3 py-1.5 rounded-lg font-semibold bg-indigo-600 text-white shadow-sm'
+            : 'scope-btn px-3 py-1.5 rounded-lg font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100';
+        }
+      });
+
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        const active = btn.dataset.mode === state.studyMode;
+        btn.className = active
+          ? 'mode-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm'
+          : 'mode-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900';
+      });
+
+      document.getElementById('mode-flashcard').classList.toggle('hidden', state.studyMode !== 'flashcard');
+      document.getElementById('mode-quiz').classList.toggle('hidden', state.studyMode !== 'quiz');
+      document.getElementById('mode-list').classList.toggle('hidden', state.studyMode !== 'list');
+
+      buildSessionQueue();
+
+      if (state.studyMode === 'flashcard') renderFlashcard();
+      if (state.studyMode === 'quiz') initQuiz();
+      if (state.studyMode === 'list') renderRedSheetList();
+    }
+
+    function renderFlashcard() {
+      const doneBanner = document.getElementById('fc-done-banner');
+      const cardWrapper = document.getElementById('fc-card-wrapper');
+      if (sessionQueue.length === 0) {
+        cardWrapper.classList.add('hidden');
+        doneBanner.classList.remove('hidden');
+        return;
+      }
+
+      if (fcIndex >= sessionQueue.length) {
+        doneBanner.classList.remove('hidden');
+        document.getElementById('fc-progress-text').textContent = `${sessionQueue.length} / ${sessionQueue.length} 完了`;
+        document.getElementById('fc-progress-bar').style.width = '100%';
+        return;
+      }
+
+      cardWrapper.classList.remove('hidden');
+      doneBanner.classList.add('hidden');
+
+      const item = sessionQueue[fcIndex];
+      document.getElementById('fc-progress-text').textContent = `${fcIndex + 1} / ${sessionQueue.length}`;
+      document.getElementById('fc-progress-bar').style.width = `${Math.round(((fcIndex + 1) / sessionQueue.length) * 100)}%`;
+
+      const requeueEl = document.getElementById('fc-requeue-badge');
+      if (fcRequeueCount > 0) {
+        requeueEl.textContent = `再出題追加: ${fcRequeueCount}`;
+        requeueEl.classList.remove('hidden');
+      } else {
+        requeueEl.classList.add('hidden');
+      }
+
+      const cardInner = document.getElementById('fc-card-inner');
+      cardInner.classList.toggle('rotate-y-180', fcFlipped);
+
+      const sourceBadge = document.getElementById('fc-badge-source');
+      const originLabel = document.getElementById('fc-origin-day');
+      if (item._source === 'review') {
+        sourceBadge.textContent = '復習';
+        sourceBadge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800';
+        originLabel.textContent = `Day ${item._originDay} からのランダム復習`;
+        originLabel.classList.remove('hidden');
+      } else {
+        sourceBadge.textContent = '新出';
+        sourceBadge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700';
+        originLabel.classList.add('hidden');
+      }
+
+      document.getElementById('fc-badge-rank').textContent = item.rank || '単語A';
+      document.getElementById('fc-badge-pos').textContent = item.pos || '';
+      document.getElementById('fc-word').textContent = item.word;
+      document.getElementById('fc-back-word').textContent = item.word;
+      document.getElementById('fc-back-pos').textContent = item.pos || '';
+      document.getElementById('fc-meaning').textContent = item.meaning;
+      document.getElementById('fc-example').textContent = item.example || '（例文未登録）';
+      document.getElementById('fc-example-ja').textContent = item.exampleJa || '';
+      document.getElementById('btn-fc-prev').disabled = fcIndex <= 0;
+    }
+
+    function markMastered(id, isMastered) {
+      if (isMastered) {
+        if (!state.masteredIds.includes(id)) state.masteredIds.push(id);
+        state.learningIds = state.learningIds.filter(x => x !== id);
+      } else {
+        if (!state.learningIds.includes(id)) state.learningIds.push(id);
+        state.masteredIds = state.masteredIds.filter(x => x !== id);
+      }
+      saveState();
+      renderHeaderStats();
+    }
+
+    function initQuiz(customList = null) {
+      const list = customList || sessionQueue;
+      quizItems = [...list];
+      for (let i = quizItems.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [quizItems[i], quizItems[j]] = [quizItems[j], quizItems[i]];
+      }
+      quizIndex = 0;
+      quizScore = 0;
+      quizStreak = 0;
+      quizAnswered = false;
+      quizWrongItems = [];
+
+      document.getElementById('quiz-result').classList.add('hidden');
+      document.querySelector('#mode-quiz > div:first-child').classList.remove('hidden');
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      if (quizItems.length === 0) {
+        document.querySelector('#mode-quiz > div:first-child').classList.add('hidden');
+        document.getElementById('quiz-result').classList.remove('hidden');
+        document.getElementById('quiz-result-score').textContent = '出題できる単語がありません';
+        return;
+      }
+
+      if (quizIndex >= quizItems.length) {
+        showQuizResult();
+        return;
+      }
+
+      quizAnswered = false;
+      const item = quizItems[quizIndex];
+      document.getElementById('quiz-progress').textContent = `問題 ${quizIndex + 1} / ${quizItems.length}`;
+      document.getElementById('quiz-score-live').textContent = `正解: ${quizScore}`;
+      document.getElementById('quiz-streak-live').textContent = `連続: ${quizStreak}`;
+
+      const badge = document.getElementById('quiz-badge-source');
+      badge.textContent = item._source === 'review' ? `復習 (Day ${item._originDay})` : '新出';
+      badge.className = item._source === 'review'
+        ? 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800'
+        : 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700';
+
+      document.getElementById('quiz-badge-rank').textContent = item.rank;
+      document.getElementById('quiz-word').textContent = item.word;
+      document.getElementById('quiz-pos').textContent = item.pos;
+      document.getElementById('quiz-feedback').classList.add('hidden');
+
+      const distractors = state.deck
+        .filter(w => w.id !== item.id && w.meaning !== item.meaning)
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 3);
+      const options = [item, ...distractors].sort(() => Math.random() - 0.5);
+
+      const optionsEl = document.getElementById('quiz-options');
+      optionsEl.innerHTML = '';
+      options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'w-full text-left px-4 py-3.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 font-semibold text-sm text-slate-800 transition-colors flex items-center gap-3';
+        btn.innerHTML = `<span class="w-6 h-6 rounded-lg bg-white border border-slate-200 text-xs font-bold flex items-center justify-center shrink-0">${idx + 1}</span><span>${escapeHtml(opt.meaning)}</span>`;
+        btn.addEventListener('click', () => handleQuizAnswer(opt.id === item.id, btn, item));
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    function handleQuizAnswer(isCorrect, clickedBtn, item) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+
+      const optionBtns = document.querySelectorAll('#quiz-options button');
+      optionBtns.forEach(b => {
+        b.disabled = true;
+        if (b.textContent.includes(item.meaning)) {
+          b.className = 'w-full text-left px-4 py-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 font-bold text-sm text-emerald-900 flex items-center gap-3';
+        }
+      });
+
+      const fb = document.getElementById('quiz-feedback');
+      const fbTitle = document.getElementById('quiz-feedback-title');
+      const fbExample = document.getElementById('quiz-feedback-example');
+
+      if (isCorrect) {
+        quizScore++;
+        quizStreak++;
+        markMastered(item.id, true);
+        fb.className = 'rounded-xl p-4 text-sm space-y-2 bg-emerald-50 border border-emerald-200 text-emerald-900';
+        fbTitle.textContent = '正解！';
+      } else {
+        quizStreak = 0;
+        quizWrongItems.push(item);
+        markMastered(item.id, false);
+        clickedBtn.className = 'w-full text-left px-4 py-3.5 rounded-xl border-2 border-rose-500 bg-rose-50 font-semibold text-sm text-rose-900 flex items-center gap-3';
+        fb.className = 'rounded-xl p-4 text-sm space-y-2 bg-rose-50 border border-rose-200 text-rose-900';
+        fbTitle.textContent = `不正解（正解：${item.meaning}）`;
+      }
+
+      fbExample.textContent = item.example ? `${item.example} — ${item.exampleJa}` : '';
+      fb.classList.remove('hidden');
+      document.getElementById('quiz-score-live').textContent = `正解: ${quizScore}`;
+      document.getElementById('quiz-streak-live').textContent = `連続: ${quizStreak}`;
+    }
+
+    function showQuizResult() {
+      document.querySelector('#mode-quiz > div:first-child').classList.add('hidden');
+      document.getElementById('quiz-result').classList.remove('hidden');
+      const pct = Math.round((quizScore / quizItems.length) * 100);
+      document.getElementById('quiz-result-score').textContent = `${quizScore} / ${quizItems.length} (${pct}%)`;
+
+      const wrongEl = document.getElementById('quiz-wrong-list');
+      const retryWrongBtn = document.getElementById('btn-quiz-retry-wrong');
+      if (quizWrongItems.length === 0) {
+        wrongEl.innerHTML = '<p class="text-center text-sm text-emerald-700 font-semibold py-2">全問正解です！素晴らしい！</p>';
+        retryWrongBtn.classList.add('hidden');
+      } else {
+        retryWrongBtn.classList.remove('hidden');
+        wrongEl.innerHTML = '<p class="text-xs font-bold text-rose-700 mb-1">間違えた単語・熟語：</p>' +
+          quizWrongItems.map(w => `
+            <div class="p-2.5 rounded-xl bg-rose-50 border border-rose-100 flex justify-between items-center text-xs">
+              <span class="font-bold text-slate-900">${escapeHtml(w.word)}</span>
+              <span class="text-slate-600">${escapeHtml(w.meaning)}</span>
+            </div>
+          `).join('');
+      }
+    }
+
+    function renderRedSheetList() {
+      const container = document.getElementById('list-container');
+      const bundle = getDailyBundle(state.currentDay);
+      const sections = [];
+
+      if (state.scope !== 'new' && bundle.reviewWords.length > 0) {
+        sections.push({ title: `前日までの復習ランダム（${bundle.reviewWords.length}語）`, items: bundle.reviewWords });
+      }
+      if (state.scope !== 'review' && bundle.newWords.length > 0) {
+        sections.push({ title: `本日の新出（${bundle.newWords.length}語）`, items: bundle.newWords });
+      }
+
+      container.innerHTML = sections.map(sec => `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-slate-800">${escapeHtml(sec.title)}</h3>
+          </div>
+          <div class="divide-y divide-slate-100">
+            ${sec.items.map(item => {
+              const isMastered = state.masteredIds.includes(item.id);
+              return `
+                <div class="p-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-slate-50/70">
+                  <div class="flex items-center gap-2.5 flex-wrap">
+                    <button type="button" data-speak="${escapeHtml(item.word)}" class="speak-list-btn w-8 h-8 rounded-full bg-indigo-50 text-indigo-600 hover:bg-indigo-100 flex items-center justify-center shrink-0" title="発音">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+                    </button>
+                    <span class="font-extrabold text-slate-900 text-base">${escapeHtml(item.word)}</span>
+                    <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-semibold">${escapeHtml(item.rank)}</span>
+                    ${item._source === 'review' ? `<span class="text-[11px] px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 font-semibold">Day${item._originDay}</span>` : ''}
+                  </div>
+                  <div class="flex items-center justify-between sm:justify-end gap-3 pl-10 sm:pl-0">
+                    <span class="meaning-cell text-sm font-semibold px-2 py-1 ${state.redSheetOn ? 'red-sheet-hidden' : 'text-slate-700'}">${escapeHtml(item.meaning)}</span>
+                    <button type="button" data-master-id="${item.id}" class="toggle-master-btn px-2.5 py-1 rounded-lg text-xs font-bold border transition-colors ${isMastered ? 'bg-emerald-50 border-emerald-300 text-emerald-700' : 'bg-white border-slate-200 text-slate-400 hover:text-slate-700'}">
+                      ${isMastered ? '習得済' : '未習得'}
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('.speak-list-btn').forEach(btn => {
+        btn.addEventListener('click', () => speakText(btn.dataset.speak));
+      });
+      container.querySelectorAll('.meaning-cell').forEach(el => {
+        el.addEventListener('click', () => {
+          if (el.classList.contains('red-sheet-hidden')) {
+            el.classList.remove('red-sheet-hidden');
+            el.classList.add('red-sheet-revealed');
+          } else if (el.classList.contains('red-sheet-revealed')) {
+            el.classList.remove('red-sheet-revealed');
+            el.classList.add('red-sheet-hidden');
+          }
+        });
+      });
+      container.querySelectorAll('.toggle-master-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.dataset.masterId);
+          const nowMastered = !state.masteredIds.includes(id);
+          markMastered(id, nowMastered);
+          renderRedSheetList();
+        });
+      });
+    }
+
+    function renderRoadmap() {
+      const totalDays = getTotalDays();
+      const displayDays = Math.max(totalDays, 40);
+      document.getElementById('roadmap-summary-text').textContent = `現在 ${state.deck.length}語（${totalDays}日分）搭載中`;
+
+      const countByRank = (r) => {
+        const all = state.deck.filter(w => w.rank === r);
+        const done = all.filter(w => state.masteredIds.includes(w.id));
+        return `${done.length} / ${all.length}`;
+      };
+      document.getElementById('stat-rank-wa').textContent = countByRank('単語A');
+      document.getElementById('stat-rank-wb').textContent = countByRank('単語B');
+      document.getElementById('stat-rank-ia').textContent = countByRank('熟語A');
+      document.getElementById('stat-rank-ib').textContent = countByRank('熟語B');
+
+      const grid = document.getElementById('roadmap-grid');
+      grid.innerHTML = '';
+      for (let d = 1; d <= displayDays; d++) {
+        const hasData = d <= totalDays;
+        const isDone = state.completedDays.includes(d);
+        const isCurrent = d === state.currentDay;
+        const newCount = hasData ? getNewWordsForDay(d).length : 0;
+        const revCount = (d > 1 && hasData) ? Math.min(state.settings.reviewPerDay, (d - 1) * state.settings.newPerDay) : 0;
+
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.disabled = !hasData;
+        card.className = `p-3.5 rounded-2xl border text-left transition-all ${
+          !hasData
+            ? 'bg-slate-50 border-slate-200/70 opacity-50 cursor-not-allowed'
+            : isCurrent
+            ? 'bg-indigo-50 border-indigo-500 ring-2 ring-indigo-200 shadow-sm'
+            : isDone
+            ? 'bg-emerald-50/70 border-emerald-300 hover:bg-emerald-100/70'
+            : 'bg-white border-slate-200 hover:border-indigo-300 hover:shadow-sm'
+        }`;
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-extrabold ${isCurrent ? 'text-indigo-700' : 'text-slate-900'}">Day ${d}</span>
+            ${isDone ? '<span class="text-xs font-bold text-emerald-600">✓ 完了</span>' : isCurrent ? '<span class="text-[11px] font-bold text-indigo-600">学習中</span>' : ''}
+          </div>
+          <p class="text-[11px] text-slate-500 mt-1.5">
+            ${hasData ? `復習${revCount} ＋ 新出${newCount}` : 'CSV追加で解放'}
+          </p>
+        `;
+        if (hasData) {
+          card.addEventListener('click', () => {
+            state.currentDay = d;
+            saveState();
+            switchTab('today');
+          });
+        }
+        grid.appendChild(card);
+      }
+    }
+
+    function renderWordbook() {
+      const q = document.getElementById('wb-search').value.trim().toLowerCase();
+      const rankFilter = document.getElementById('wb-filter-rank').value;
+      const statusFilter = document.getElementById('wb-filter-status').value;
+
+      const filtered = state.deck.filter(w => {
+        if (rankFilter !== 'all' && w.rank !== rankFilter) return false;
+        const isMastered = state.masteredIds.includes(w.id);
+        const isLearning = state.learningIds.includes(w.id);
+        if (statusFilter === 'mastered' && !isMastered) return false;
+        if (statusFilter === 'learning' && !isLearning) return false;
+        if (statusFilter === 'new' && (isMastered || isLearning)) return false;
+        if (q) {
+          const hay = `${w.word} ${w.meaning} ${w.example || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('wb-count-label').textContent = `${filtered.length}語を表示中（全${state.deck.length}語）`;
+      const list = document.getElementById('wb-list');
+      list.innerHTML = filtered.map(w => {
+        const isMastered = state.masteredIds.includes(w.id);
+        const dayNum = Math.floor(state.deck.indexOf(w) / state.settings.newPerDay) + 1;
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-between gap-2 shadow-xs">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-base font-extrabold text-slate-900">${escapeHtml(w.word)}</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-semibold">${escapeHtml(w.rank)}</span>
+                  <span class="text-[11px] text-slate-400">Day ${dayNum}</span>
+                </div>
+                <p class="text-sm font-semibold text-indigo-700 mt-1">${escapeHtml(w.meaning)}</p>
+              </div>
+              <button type="button" data-wb-speak="${escapeHtml(w.word)}" class="wb-speak-btn w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-indigo-50 hover:text-indigo-600 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+              </button>
+            </div>
+            ${w.example ? `<p class="text-xs text-slate-500 border-t border-slate-100 pt-2">${escapeHtml(w.example)}</p>` : ''}
+            <div class="flex justify-end">
+              <span class="text-[11px] font-bold ${isMastered ? 'text-emerald-600' : 'text-slate-400'}">${isMastered ? '✓ 習得済み' : '未習得'}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      list.querySelectorAll('.wb-speak-btn').forEach(btn => {
+        btn.addEventListener('click', () => speakText(btn.dataset.wbSpeak));
+      });
+    }
+
+    function renderSettings() {
+      document.getElementById('setting-new-count').value = state.settings.newPerDay;
+      document.getElementById('setting-review-count').value = state.settings.reviewPerDay;
+    }
+
+    function parseCsvText(raw) {
+      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const parsed = [];
+      let nextId = state.deck.reduce((max, w) => Math.max(max, w.id), 0) + 1;
+      for (const line of lines) {
+        const sep = line.includes('\t') ? '\t' : ',';
+        const cols = line.split(sep).map(c => c.trim().replace(/^["']|["']$/g, ''));
+        if (cols.length < 2) continue;
+        if (cols[0].toLowerCase() === 'word' || cols[0] === '単語') continue;
+        const word = cols[0];
+        const pos = cols[1] || '単語';
+        const rank = cols[2] || '単語A';
+        const meaning = cols[3] || cols[1];
+        const example = cols[4] || '';
+        const exampleJa = cols[5] || '';
+        if (word && meaning) {
+          parsed.push({ id: nextId++, word, pos, rank, meaning, example, exampleJa });
+        }
+      }
+      return parsed;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function bindEvents() {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.getElementById('btn-prev-day').addEventListener('click', () => {
+        if (state.currentDay > 1) {
+          state.currentDay--;
+          saveState();
+          renderToday();
+        }
+      });
+      document.getElementById('btn-next-day').addEventListener('click', () => {
+        if (state.currentDay < getTotalDays()) {
+          state.currentDay++;
+          saveState();
+          renderToday();
+        }
+      });
+
+      document.getElementById('btn-reshuffle-review').addEventListener('click', () => {
+        getReviewWordsForDay(state.currentDay, true);
+        renderToday();
+        showToast('復習15語をランダムで再抽選しました');
+      });
+
+      document.getElementById('btn-complete-day').addEventListener('click', () => {
+        const idx = state.completedDays.indexOf(state.currentDay);
+        if (idx === -1) {
+          state.completedDays.push(state.currentDay);
+          showToast(`Day ${state.currentDay} を完了にしました！`);
+        } else {
+          state.completedDays.splice(idx, 1);
+          showToast(`Day ${state.currentDay} の完了を取り消しました`);
+        }
+        saveState();
+        renderHeaderStats();
+        renderToday();
+      });
+
+      document.querySelectorAll('.scope-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.scope = btn.dataset.scope;
+          renderToday();
+        });
+      });
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.studyMode = btn.dataset.mode;
+          renderToday();
+        });
+      });
+
+      document.getElementById('fc-card-inner').addEventListener('click', (e) => {
+        if (e.target.closest('button')) return;
+        fcFlipped = !fcFlipped;
+        document.getElementById('fc-card-inner').classList.toggle('rotate-y-180', fcFlipped);
+      });
+
+      document.getElementById('btn-speak-front').addEventListener('click', () => {
+        if (sessionQueue[fcIndex]) speakText(sessionQueue[fcIndex].word);
+      });
+      document.getElementById('btn-speak-example').addEventListener('click', () => {
+        if (sessionQueue[fcIndex]?.example) speakText(sessionQueue[fcIndex].example);
+      });
+
+      document.getElementById('btn-fc-prev').addEventListener('click', () => {
+        if (fcIndex > 0) {
+          fcIndex--;
+          fcFlipped = false;
+          renderFlashcard();
+        }
+      });
+
+      document.getElementById('btn-fc-know').addEventListener('click', () => {
+        const item = sessionQueue[fcIndex];
+        if (item) markMastered(item.id, true);
+        fcIndex++;
+        fcFlipped = false;
+        renderFlashcard();
+      });
+
+      document.getElementById('btn-fc-again').addEventListener('click', () => {
+        const item = sessionQueue[fcIndex];
+        if (item) {
+          markMastered(item.id, false);
+          sessionQueue.push(item);
+          fcRequeueCount++;
+        }
+        fcIndex++;
+        fcFlipped = false;
+        renderFlashcard();
+      });
+
+      document.getElementById('btn-fc-restart').addEventListener('click', () => {
+        buildSessionQueue();
+        renderFlashcard();
+      });
+      document.getElementById('btn-fc-to-quiz').addEventListener('click', () => {
+        state.studyMode = 'quiz';
+        renderToday();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (state.activeTab !== 'today' || state.studyMode !== 'flashcard') return;
+        if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+        if (e.code === 'Space') {
+          e.preventDefault();
+          fcFlipped = !fcFlipped;
+          document.getElementById('fc-card-inner').classList.toggle('rotate-y-180', fcFlipped);
+        } else if (e.code === 'ArrowRight') {
+          document.getElementById('btn-fc-know').click();
+        } else if (e.code === 'ArrowLeft') {
+          document.getElementById('btn-fc-prev').click();
+        }
+      });
+
+      document.getElementById('btn-quiz-speak').addEventListener('click', () => {
+        if (quizItems[quizIndex]) speakText(quizItems[quizIndex].word);
+      });
+      document.getElementById('btn-quiz-next').addEventListener('click', () => {
+        quizIndex++;
+        renderQuizQuestion();
+      });
+      document.getElementById('btn-quiz-retry').addEventListener('click', () => initQuiz());
+      document.getElementById('btn-quiz-retry-wrong').addEventListener('click', () => {
+        if (quizWrongItems.length > 0) initQuiz([...quizWrongItems]);
+      });
+
+      document.getElementById('btn-toggle-redsheet').addEventListener('click', () => {
+        state.redSheetOn = !state.redSheetOn;
+        const btn = document.getElementById('btn-toggle-redsheet');
+        btn.textContent = state.redSheetOn ? '赤シート：ON（訳を隠す）' : '赤シート：OFF（すべて表示）';
+        btn.className = state.redSheetOn
+          ? 'px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold hover:bg-rose-700 shadow-sm transition-colors'
+          : 'px-4 py-2 rounded-xl bg-slate-200 text-slate-800 text-xs font-bold hover:bg-slate-300 transition-colors';
+        renderRedSheetList();
+      });
+
+      document.getElementById('wb-search').addEventListener('input', renderWordbook);
+      document.getElementById('wb-filter-rank').addEventListener('change', renderWordbook);
+      document.getElementById('wb-filter-status').addEventListener('change', renderWordbook);
+
+      document.getElementById('btn-save-settings').addEventListener('click', () => {
+        const n = Math.max(5, Math.min(100, Number(document.getElementById('setting-new-count').value) || 30));
+        const r = Math.max(0, Math.min(100, Number(document.getElementById('setting-review-count').value) || 15));
+        state.settings.newPerDay = n;
+        state.settings.reviewPerDay = r;
+        saveState();
+        showToast(`設定を保存しました（新出${n}語・復習${r}語）`);
+      });
+
+      document.getElementById('csv-file-input').addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          document.getElementById('csv-input').value = ev.target?.result || '';
+          showToast('ファイルを読み込みました。「追加」または「差し替え」を押してください');
+        };
+        reader.readAsText(file, 'UTF-8');
+      });
+
+      document.getElementById('btn-import-append').addEventListener('click', () => {
+        const parsed = parseCsvText(document.getElementById('csv-input').value);
+        if (parsed.length === 0) {
+          showToast('有効な単語データが見つかりませんでした');
+          return;
+        }
+        state.deck = [...state.deck, ...parsed];
+        saveState();
+        renderHeaderStats();
+        showToast(`${parsed.length}語を追加しました（合計 ${state.deck.length}語）`);
+      });
+
+      document.getElementById('btn-import-replace').addEventListener('click', () => {
+        const parsed = parseCsvText(document.getElementById('csv-input').value);
+        if (parsed.length === 0) {
+          showToast('有効な単語データが見つかりませんでした');
+          return;
+        }
+        state.deck = parsed;
+        state.currentDay = 1;
+        state.completedDays = [];
+        state.masteredIds = [];
+        state.learningIds = [];
+        state.dailyReviewCache = {};
+        saveState();
+        renderHeaderStats();
+        showToast(`${parsed.length}語のデータで差し替えました`);
+      });
+
+      document.getElementById('btn-download-sample-csv').addEventListener('click', () => {
+        const header = 'word,pos,rank,meaning,example,exampleJa\n';
+        const rows = state.deck.slice(0, 10).map(w =>
+          [w.word, w.pos, w.rank, w.meaning, w.example, w.exampleJa]
+            .map(v => `"${String(v || '').replace(/"/g, '""')}"`)
+            .join(',')
+        ).join('\n');
+        const blob = new Blob(['\uFEFF' + header + rows], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'passtan_pre2_sample.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById('btn-open-reset-modal').addEventListener('click', () => {
+        document.getElementById('reset-modal').classList.remove('hidden');
+      });
+      document.getElementById('btn-cancel-reset').addEventListener('click', () => {
+        document.getElementById('reset-modal').classList.add('hidden');
+      });
+      document.getElementById('btn-confirm-reset').addEventListener('click', () => {
+        state.deck = [...DEFAULT_DECK];
+        state.currentDay = 1;
+        state.completedDays = [];
+        state.masteredIds = [];
+        state.learningIds = [];
+        state.dailyReviewCache = {};
+        state.settings = { newPerDay: 30, reviewPerDay: 15 };
+        saveState();
+        document.getElementById('reset-modal').classList.add('hidden');
+        renderHeaderStats();
+        renderSettings();
+        switchTab('today');
+        showToast('学習データを初期化しました');
+      });
+    }
+
+    loadState();
+    bindEvents();
+    renderHeaderStats();
+    renderToday();
+  </script>
+</body>
+</html>
